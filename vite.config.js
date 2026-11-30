@@ -14,13 +14,13 @@ export default defineConfig(({ mode }) => ({
     proxy: {
       '/api': 'http://localhost:3000',
       '/ai-reel-system': {
-        target: 'https://ai.margam360.com',
+        target: 'https://margam-website-india-clients.vercel.app',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/ai-reel-system/, '') || '/',
       },
       // Proxy AI Reel System static assets requested by the proxied app
       '/assets': {
-        target: 'https://ai.margam360.com',
+        target: 'https://margam-website-india-clients.vercel.app',
         changeOrigin: true,
         bypass: (req) => {
           const localFile = path.join(process.cwd(), 'public', req.url.split('?')[0]);
